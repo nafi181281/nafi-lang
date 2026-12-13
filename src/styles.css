@@ -1,0 +1,138 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", ui-monospace, monospace;
+  --font-display: "Knewave", "Brush Script MT", cursive;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-doc-rule: var(--doc-rule);
+  --color-doc-text: var(--doc-text);
+  --color-editor: var(--editor);
+  --color-editor-hover: var(--editor-hover);
+  --color-editor-border: var(--editor-border);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-tok-comment: var(--tok-comment);
+  --color-tok-keyword: var(--tok-keyword);
+  --color-tok-string: var(--tok-string);
+  --color-tok-number: var(--tok-number);
+  --color-tok-function: var(--tok-function);
+  --color-tok-operator: var(--tok-operator);
+  --color-tok-punctuation: var(--tok-punctuation);
+}
+
+/* BhaiLang er moto dark + saffron palette. Site ta shudhu dark. */
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+  --background: oklch(0.1877 0.0322 285.71); /* #121121 */
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.2101 0.0318 264.66); /* #111827 */
+  --card-foreground: oklch(0.967 0.0029 264.54);
+  --popover: oklch(0.2101 0.0318 264.66);
+  --popover-foreground: oklch(0.967 0.0029 264.54);
+  --primary: oklch(0.6804 0.21 33.69); /* #FF5733 */
+  --primary-hover: oklch(0.6584 0.2297 33.04); /* #FF421A */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9525 0.024 33.55); /* #FFEAE5 */
+  --secondary-hover: oklch(0.8616 0.0753 31.86); /* #FFC0B3 */
+  --secondary-foreground: oklch(0.6804 0.21 33.69);
+  --muted: oklch(0.3729 0.0306 259.73); /* #374151 */
+  --muted-foreground: oklch(0.8717 0.0093 258.34); /* #D1D5DB */
+  --subtle-foreground: oklch(0.7137 0.0192 261.32); /* #9CA3AF */
+  --accent: oklch(0.3729 0.0306 259.73);
+  --accent-foreground: oklch(0.967 0.0029 264.54);
+  --destructive: oklch(0.6368 0.2078 25.33); /* #EF4444 */
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.5273 0.1371 150.07); /* #15803D */
+  --border: oklch(0.3729 0.0306 259.73);
+  --input: oklch(0.4461 0.0263 256.8);
+  --ring: oklch(0.6804 0.21 33.69);
+  --doc-rule: oklch(0.9276 0.0058 264.53); /* #E5E7EB */
+  --doc-text: oklch(0.9276 0.0058 264.53); /* #E5E7EB */
+  --editor: oklch(0.3211 0 0); /* #333333 */
+  --editor-hover: oklch(0.4202 0 0); /* #4D4D4D */
+  --editor-border: oklch(0.9703 0.0103 247.93 / 10%); /* #F0F6FC1A */
+  --code: oklch(0.2972 0 0); /* #2D2D2D */
+  --code-foreground: oklch(0.8452 0 0); /* #CCCCCC */
+  --tok-comment: oklch(0.683 0 0);
+  --tok-keyword: oklch(0.7479 0.0924 325.83);
+  --tok-string: oklch(0.7667 0.0975 155.86);
+  --tok-number: oklch(0.7366 0.1457 52.8);
+  --tok-function: oklch(0.8485 0.1399 84.21);
+  --tok-operator: oklch(0.7873 0.0953 194.54);
+  --tok-punctuation: oklch(0.6583 0.0989 249.97);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
