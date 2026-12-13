@@ -1,0 +1,20 @@
+ki obostha nafi
+  nafi dhor a = 0;
+
+  joto khon nafi (a < 10) {
+    a += 1;
+
+    jodi nafi (a == 5) {
+      bol nafi "bhitor theke bol nafi ", a;
+      porer ta dekh nafi;
+    }
+
+    jodi nafi (a == 6) {
+      thama nafi;
+    }
+
+    bol nafi a;
+  }
+
+  bol nafi "shesh";
+jai nafi
