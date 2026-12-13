@@ -8,11 +8,8 @@ export interface DocSection {
 
 export const GITHUB_URL = "https://github.com/nafi181281";
 
-/**
- * "Source dekho" button ei link e jay. Repo toiri hole shudhu ei line ta bodlao,
- * jemon: "https://github.com/nafi181281/nafilang". Tar age porjonto profile e jay.
- */
-export const SOURCE_REPO_URL = GITHUB_URL;
+/** "Source dekho" button ei GitHub repo te niye jay. */
+export const SOURCE_REPO_URL = "https://github.com/nafi181281/nafi-lang";
 
 /** Hero te nije nije type hoy. */
 export const HERO_SAMPLE = `ki obostha nafi
