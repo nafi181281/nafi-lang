@@ -1,0 +1,38 @@
+{
+  "name": "nafilang",
+  "version": "1.0.0",
+  "description": "NafiLanguage - Banglish e lekha ekta mojar toy programming language",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "bin": {
+    "nafilang": "./bin/nafilang.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "example": "node ./bin/nafilang.js ./examples/hello.nafi"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "nafilang",
+    "bangla",
+    "banglish",
+    "toy-language",
+    "interpreter"
+  ],
+  "author": "Nafi",
+  "license": "MIT"
+}
