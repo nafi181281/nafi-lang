@@ -1,0 +1,20 @@
+Ei lekha ta badh jabe, karon eta program er baire.
+
+ki obostha nafi
+  bol nafi "Hello World";
+
+  nafi dhor a = 3;
+  nafi dhor b = 0;
+
+  joto khon nafi (b < 5) {
+    bol nafi b;
+
+    jodi nafi (b == a) {
+      bol nafi "b ar a shoman";
+    } nahole nafi (b == 0) {
+      bol nafi "b holo shunno";
+    }
+
+    b += 1;
+  }
+jai nafi
